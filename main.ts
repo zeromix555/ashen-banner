@@ -35,8 +35,9 @@ const caps: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 try {
-  writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
-  console.log('dossier.json written to ' + out);
+  const dossier = buildDossier(out, caps);
+  writeFileSync(join(out, 'dossier.json'), dossier);
+  console.log('dossier.json written to ' + out + ' (' + dossier.length + ' bytes)');
 } catch (err) {
   if (err instanceof DossierError) {
     console.error('main.ts: no dossier.json written: ' + err.message);
